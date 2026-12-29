@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal AI Job Discovery and Application Automation Agent | Product Brief</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #192b2b; background: #f5f4ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 66rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header { border-top: .35rem solid #276557; padding-top: 1.25rem; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; }
+    h1 { max-width: 22ch; font-size: clamp(2rem, 6vw, 3.65rem); margin: .5rem 0 1rem; }
+    h2 { font-size: 1.65rem; margin: 0 0 .7rem; }
+    h3 { font-size: 1.24rem; margin: 0 0 .4rem; }
+    p, li, dd { line-height: 1.5; }
+    p { margin: 0 0 .65rem; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 1.2rem; margin: .5rem 0 0; }
+    li + li { margin-top: .45rem; }
+    dl { margin: 0; }
+    dt { font-weight: 700; margin-top: .5rem; }
+    dd { margin-left: 0; }
+    .label { font-size: .82rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #276557; }
+    .lead { padding: 1rem 1.2rem; border-left: .3rem solid #276557; background: #e8f1eb; font-size: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { padding: 1rem 1.2rem; background: white; border: 1px solid #deded6; border-radius: .35rem; }
+    .wide { grid-column: 1 / -1; }
+    .track { border-top: .25rem solid #276557; }
+    .track.learning { border-top-color: #8e541e; }
+    footer { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid #9ba6a0; font-size: .92rem; }
+    a { color: #19574a; }
+    @media (max-width: 42rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    @media print {
+      :root, .card { background: white; }
+      main { padding: 0; max-width: none; }
+      h1 { font-size: 2.4rem; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Product brief · Final · 29 December 2026</p>
+      <h1>Personal AI Job Discovery and Application Automation Agent</h1>
+      <p class="lead">Help one job seeker find credible opportunities, understand their fit, and prepare truthful application materials with less effort. Keep personal data local by default and the user in control of disclosure and submission.</p>
+    </header>
+    <div class="grid">
+      <section class="card">
+        <h2>The problem</h2>
+        <p>Job listings can be duplicates, out of date, or inconsistent. The user has to check which leads are real, compare requirements with their experience, tailor documents, and remember where they applied. More listings or faster drafting can amplify errors.</p>
+      </section>
+      <section class="card">
+        <h2>Who it serves</h2>
+        <p>The builder is the first user: one job seeker who wants credible leads, clear match evidence, faster preparation, and an accurate application record. The test is whether this saves effort versus board alerts, a spreadsheet, and a general drafting tool—not whether it increases volume.</p>
+      </section>
+      <section class="card wide">
+        <h2>From discovery to application</h2>
+        <ol>
+          <li><strong>Confirm the profile.</strong> Import résumé facts as sourced proposals. Resolve conflicting dates, titles, or skills before they can be used.</li>
+          <li><strong>Find and shortlist.</strong> Normalize one permitted API and manually imported listings. Merge only on strong identity evidence; preserve source records and flag near matches. Label listings <strong>open</strong>, <strong>closed</strong>, or <strong>unverified</strong>. Prefer employer or ATS evidence for availability; a failed lookup doesn’t prove closure.</li>
+          <li><strong>Evaluate fit.</strong> Compare required and preferred criteria with verified evidence. Distinguish supported matches, adjacent experience, unknowns, and confirmed gaps; enforce a deal-breaker only when the relevant facts are known.</li>
+          <li><strong>Prepare and track.</strong> Review a tailored résumé and application packet. Apply directly and log the outcome manually. Reopen interrupted drafts and check uncertain submissions before trying again.</li>
+        </ol>
+      </section>
+      <section class="card track">
+        <h2>Product MVP</h2>
+        <p>Profile management, one permitted API and manual imports, normalization and deduplication, freshness, explainable matching, a shortlist, tailored résumés, packet preparation, and manual tracking.</p>
+        <p><strong>Later:</strong> Selective source expansion; permitted supervised prefill, parsing corrections, and resumable ATS flows. Evaluate agent-executed submission only for a specific, reviewed, explicitly approved application.</p>
+      </section>
+      <section class="card track learning">
+        <h2>Separate engineering learning track</h2>
+        <p>Build a small Agent Execution Engine to study scoped context, bounded tool calls, and clear outcomes; expand into reusable skills, trusted dynamic discovery, and constrained delegation. Evaluate LangGraph when branching, checkpointing, and approval pauses justify it.</p>
+        <p>These are <strong>not MVP release gates</strong>. Keep profile writes, source permissions, application state, and approval checks independent of model suggestions and orchestration.</p>
+      </section>
+      <section class="card">
+        <h2>Boundaries</h2>
+        <ul>
+          <li>No fabricated skills, experience, or qualifications.</li>
+          <li>Keep personal data local by default and out of external model calls and telemetry.</li>
+          <li>Require explicit approval before any disclosure and again before final submission.</li>
+          <li>No portal automation without permission, access-control bypass, unattended or bulk submission, or automatic retry after an uncertain submission.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Success measures</h2>
+        <dl>
+          <dt>Less work</dt><dd>Reduce median time to a reviewed packet against the manual baseline.</dd>
+          <dt>Better decisions</dt><dd>Audit wrong merges, missed duplicates, freshness errors, and evidence quality; compare shortlist decisions with user review.</dd>
+          <dt>Trust and recovery</dt><dd>Zero fabricated claims or unapproved disclosures or submissions. Verify drafts reopen and prior attempts remain visible.</dd>
+        </dl>
+      </section>
+      <section class="card wide">
+        <h2>Risks and assumptions</h2>
+        <p>Check that the chosen API permits the intended use and covers enough relevant jobs. Keep manual import useful if it doesn’t. Preserve competing records and stop on unexpected destinations. Require confirmation for unsupported profile claims and recheck portal state after interruptions. Don’t adopt more orchestration unless it solves an observed problem.</p>
+        <p><strong>Pilot assumption:</strong> Try roughly 20 representative listings, including duplicates and expired roles; establish a useful time-saving threshold from the manual baseline. Judge engineering learning separately by observable calls, reproducible recovery, and permission boundaries that hold under delegation.</p>
+      </section>
+    </div>
+    <footer>
+      <p><strong>Vision:</strong> One trusted workspace, from a credible lead to a reviewed, recoverable application, without giving up control over what is claimed or shared.</p>
+      <p><a href="brief-personal-ai-job-agent.md">Read the source brief</a></p>
+    </footer>
+  </main>
+</body>
+</html>
